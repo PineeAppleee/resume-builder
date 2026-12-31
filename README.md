@@ -1,78 +1,52 @@
 # AI Resume Builder & Job Tracker
 
-A production-ready SaaS application for building professional resumes with AI assistance and tracking job applications in a Kanban board. Built with Next.js 14, Tailwind CSS, and MongoDB.
+Full-stack web application for building resumes with optional LLM-assisted rewriting and tracking job applications on a Kanban board. Built with Next.js 16, React 19, TypeScript, MongoDB, and NextAuth.
 
-![Project Status](https://img.shields.io/badge/status-production--ready-success)
-![License](https://img.shields.io/badge/license-MIT-blue)
+## Features
 
-## 🚀 Features
+### Resume Builder
+- Multi-step form covering personal info, education, skills, projects, and experience.
+- Live preview across multiple templates.
+- AI writing suggestions via OpenRouter (`POST /api/ai/suggest`), with a local mock fallback when `OPENROUTER_API_KEY` is not configured.
+- PDF export support.
 
-### 📄 AI Resume Builder
-- **Multi-step Wizard**: Personal info, education, skills, projects, and experience.
-- **Live Preview**: See your resume update in real-time as you type.
-- **AI Enhancement**: Click "AI Enhance" to improve your job descriptions using mock AI (simulating professional rewrites).
-- **PDF Export**: Print-friendly layout designed for ATS compatibility.
+### Job Tracker
+- Drag-and-drop Kanban board (`@hello-pangea/dnd`) for managing application stages.
 
-### 💼 Job Tracker Dashboard
-- **Kanban Board**: Drag-and-drop interface to manage applications.
-- **Status Tracking**: Applied, Interview, Offer, Rejected columns.
-- **Analytics**: Quick view of your application progress.
+### Authentication
+- NextAuth.js supporting Google, GitHub, and email/password credentials (hashed with `bcryptjs`).
+- Protected `/dashboard` and `/tracker` routes via NextAuth middleware, with per-user ownership checks on resume and job API routes.
 
-### 🔐 Authentication & Security
-- **Secure Auth**: JWT-based authentication with HTTP-only cookies.
-- **Middleware Protection**: Secure routes for dashboard and user data.
+## Tech Stack
 
-## 🛠 Tech Stack
+- **Frontend:** Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS, Radix UI, Framer Motion
+- **Backend:** Next.js Route Handlers
+- **Database:** MongoDB (Mongoose)
+- **Auth:** NextAuth.js v4
+- **AI:** OpenRouter API (optional; falls back to mock output when no key is set)
 
-- **Frontend**: Next.js 14 (App Router), TypeScript, Tailwind CSS, Framer Motion, Shadcn/UI (Radix).
-- **Backend**: Next.js API Routes, Node.js.
-- **Database**: MongoDB (via Mongoose).
-- **State Management**: React Context + Hooks.
-- **DnD**: @hello-pangea/dnd for Kanban board.
-
-## 🏁 Getting Started
+## Getting Started
 
 ### Prerequisites
-- Node.js 18+
-- MongoDB URI (Atlas or Local)
+- Node.js 20+
+- MongoDB connection string (Atlas or local)
 
-### Installation
+### Setup
 
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/yourusername/ai-resume-builder.git
-   cd ai-resume-builder
-   ```
+```bash
+git clone https://github.com/PineeAppleee/resume-builder.git
+cd resume-builder
+npm install
+```
 
-2. **Install dependencies**
-   ```bash
-   npm install
-   ```
+Configure `.env.local` with `MONGODB_URI`, `NEXTAUTH_URL`, `NEXTAUTH_SECRET`, and optionally `OPENROUTER_API_KEY` (plus `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` or `GITHUB_CLIENT_ID` / `GITHUB_CLIENT_SECRET` if using OAuth), then start the dev server:
 
-3. **Configure Environment**
-   Create a `.env` file in the root directory:
-   ```env
-   MONGODB_URI=mongodb+srv://<user>:<password>@cluster.mongodb.net/resume_builder
-   JWT_SECRET=your_super_secret_key
-   NEXT_PUBLIC_APP_URL=http://localhost:3000
-   ```
+```bash
+npm run dev
+```
 
-4. **Run the development server**
-   ```bash
-   npm run dev
-   ```
+Open `http://localhost:3000`.
 
-5. **Open the App**
-   Navigate to [http://localhost:3000](http://localhost:3000).
+## License
 
-## 📱 Screenshots
-
-(Screenshots would go here in a real repo)
-
-## 🤝 Contributing
-
-Contributions are welcome! Please feel free to submit a Pull Request.
-
-## 📄 License
-
-This project is licensed under the MIT License.
+MIT
